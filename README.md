@@ -148,7 +148,7 @@ between the live session and an installed system:
 live session                      installed system
 --------------------------------  --------------------------------
 1) Setup                          1) Setup
-2) Testing                        2) VPinFE
+2) Testing                        2) Frontends
 3) VR                             3) VR
 4) Install VPinOS                 4) Update VPinOS
 5) Tools                          5) Testing
@@ -198,7 +198,8 @@ controller-mapping mode.
 "Boot on startup" (installed systems, or a live USB that
 [saves its settings](#saving-settings-on-the-live-usb)) lets
 you pick a program to launch automatically on boot instead of this menu, e.g.
-VPinFE for a setup that should go straight to the frontend. Quitting that
+VPinFE or the VPX Mini-Frontend for a setup that should go straight to a
+frontend. Quitting that
 program (or it exiting for any other reason) always falls back to this menu,
 never a dead end.
 
@@ -234,11 +235,21 @@ your DOF Config Tool export, and VPinball's DOF plugin has to be enabled
 the first time you pick it the menu offers to install it (about 8 MB, needs
 internet), and on a live USB it's gone after a reboot.
 
-VPinFE itself — the table-browsing frontend — is tucked into
-Testing on the live session (there's nowhere else to reach it from), but
-promoted to its own top-level option on an installed system: that's the one
-you reach for constantly in day-to-day use, so it doesn't sit a menu level
-down.
+"Frontends" (installed systems) holds the table browsers:
+
+```
+1) VPinFE
+2) VPX Mini-Frontend
+```
+
+"VPX Mini-Frontend" is Visual Pinball's own built-in frontend (what VPinball
+opens when it's started without a table). It lists the tables in the folders
+set by `TableFolders` under `[Frontend]` in `VPinballX.ini`; if that's missing
+or empty, the menu sets it to `/home/vpinos/tables` before starting it, and
+leaves any value you set yourself alone.
+
+On the live session VPinFE is in Testing instead (there's nowhere else to
+reach it from).
 
 "SSH Password Authentication" (live session only) turns password logins
 over SSH on or off, for reaching a live session from another machine while

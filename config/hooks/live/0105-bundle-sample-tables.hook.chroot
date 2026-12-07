@@ -45,6 +45,11 @@ mkdir -p "$workdir/extracted"
 # directory that isn't part of the real table layout.
 tar xzf "$workdir/tables.tar.gz" -C "$workdir/extracted" --strip-components=1
 
+# Each table's medias/ follows VPX's FileLayout.md ("(Wheel) <vpx name>.png"
+# ...), which VPX's own frontend reads; VPinFE 2.x's fixed names
+# (wheel.png, bg.png, table.png, ...) are symlinks to those files. Plain
+# `cp -r` copies the symlinks as symlinks: don't add -L, it would put every
+# image in the image twice.
 mkdir -p /home/vpinos/tables
 cp -r "$workdir/extracted/Fair Fight (Recel 1978)" /home/vpinos/tables/
 cp -r "$workdir/extracted/Mars Trek (Sonic 1977)" /home/vpinos/tables/

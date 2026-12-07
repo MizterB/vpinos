@@ -1,0 +1,18 @@
+#!/bin/sh
+set -e
+
+# pocketsphinx-en-us: a US-English speech-recognition model, 37 MB
+# installed, about 23 MB of the ISO. Nothing in VPinOS uses it. It
+# arrives with vpinos-core 1.1.35's ffmpeg dependency: libavfilter10
+# depends on libpocketsphinx3, which only *recommends* the model, and
+# live-build installs recommends (LB_APT_RECOMMENDS=true). ffmpeg works
+# without it; the library stays. Removing it gave the amd64 ISO back the
+# room it lost to the ffmpeg stack (1.1.14 came out 8 MiB under GitHub's
+# 2 GiB release-asset limit).
+#
+# Runs after 0100, which installs vpinos-core and so ffmpeg; 0090 runs
+# too early for this. Purged rather than pinned for the same reason as
+# 0090's firmware: apt would otherwise keep pulling it back in.
+if dpkg-query -W -f='${Status}' pocketsphinx-en-us 2>/dev/null | grep -q 'install ok installed'; then
+    apt-get purge -y pocketsphinx-en-us
+fi
